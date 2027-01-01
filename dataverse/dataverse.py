@@ -131,6 +131,11 @@ class Dataverse(object):
                 'https://github.com/IQSS/dataverse/issues/778'
             )
 
+        if resp.status_code != 204:
+            raise OperationFailedError(
+                'Dataset deletion failed (HTTP {0}).'.format(resp.status_code)
+            )
+
         dataset.is_deleted = True
         self.get_collection_info(refresh=True)
 
