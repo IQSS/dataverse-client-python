@@ -311,12 +311,17 @@ class Dataset(object):
             'Packaging': 'http://purl.org/net/sword/package/SimpleZip',
         }
 
-        requests.post(
+        resp = requests.post(
             self.edit_media_uri,
             data=content,
             headers=headers,
             auth=self.connection.auth,
         )
+
+        if not 200 <= resp.status_code < 300:
+            raise OperationFailedError(
+                'File upload failed (HTTP {0}).'.format(resp.status_code)
+            )
 
         self.get_metadata(refresh=True)
         # Note: We can't determine which file was uploaded. Returns None
